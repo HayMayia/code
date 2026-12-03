@@ -108,9 +108,9 @@ def code_block(d, code, x, y, w=None, fnt=F_CODE, hl=None):
         d.text((x + 28, y + 18 + i * lh), line, font=fnt, fill=col)
     return y + bh
 
-def footer(d, n, total=7):
+def footer(d, n, total=9):
     d.text((W - 150, H - 44), f"DAY 01 · {n}/{total}", font=F_SMALL, fill=DIM)
-    d.text((64, H - 44), "C++ meets Python — free coding journey", font=F_SMALL, fill=DIM)
+    d.text((64, H - 44), "C++ meets Python — your coding journey", font=F_SMALL, fill=DIM)
 
 def slide_title(tag, title_lines, sub=None):
     img, d = base_slide()
@@ -129,7 +129,7 @@ def slide_title(tag, title_lines, sub=None):
 # ---------- slides per segment ----------
 def slide1():
     img, d = slide_title(
-        "FREE · DAY 1",
+        "DAY 1",
         [("Standard C++", CPP), ("meets Python", PY)],
         "You already speak Arduino C++. School Python keeps tripping you up — today we fix that."
     )
@@ -145,7 +145,7 @@ def slide1():
 def slide2():
     img, d = base_slide()
     draw_tag(d, "SETUP · 15 MIN", CPP)
-    d.text((64, 130), "Your free toolbox", font=F_H, fill=WHITE)
+    d.text((64, 130), "Your toolbox", font=F_H, fill=WHITE)
     y = 210
     steps = [
         ("1", "Visual Studio Code", "Editor — install C/C++, Python, Code Runner"),
@@ -271,10 +271,50 @@ def slide7():
     d.text((92, y + 44), "Tomorrow · Day 2:", font=F_H, fill=PY)
     d.text((92, y + 92), "Conditions & loops in both languages — done properly.", font=F_BODY, fill=WHITE)
     d.text((64, H - 90), "30 minutes daily beats 5 hours once a week.", font=F_BODY, fill=GOOD)
+    footer(d, 9)
+    return img
+
+
+def slide7_exercise():
+    img, d = base_slide()
+    draw_tag(d, "EXERCISE WALKTHROUGH", PY)
+    d.text((64, 120), "Multiplication table of 7", font=F_H, fill=WHITE)
+    # C++ side
+    d.text((64, 190), "C++", font=F_TAG, fill=CPP)
+    cpp = 'for (int i = 1; i <= 10; i++) {\n    std::cout << 7 * i << std::endl;\n}'
+    y1 = code_block(d, cpp, 64, 230, w=560, fnt=F_SMALL, hl={0})
+    # Python side
+    d.text((680, 190), "Python", font=F_TAG, fill=PY)
+    py = 'for i in range(1, 11):\n    print(7 * i)'
+    y2 = code_block(d, py, 680, 230, w=530, fnt=F_SMALL, hl={0})
+    y = max(y1, y2) + 30
+    d.rounded_rectangle([64, y, W - 64, y + 120], radius=16, fill=(18, 24, 44), outline=PY, width=2)
+    d.text((92, y + 22), "range(1, 11) → 1..10 (11 is excluded!)", font=F_BODY, fill=PY)
+    d.text((92, y + 66), "Same logic · C++ counts manually · Python counts for you", font=F_SMALL, fill=DIM)
     footer(d, 7)
     return img
 
-SLIDES = [slide1, slide2, slide3, slide4, slide5, slide6, slide7]
+def slide8_debug():
+    img, d = base_slide()
+    draw_tag(d, "DEBUG LIKE A DETECTIVE", PINK)
+    d.text((64, 120), "Read the LAST line first", font=F_H, fill=WHITE)
+    rows = [
+        ("SyntaxError", "you typed C++: i++ or { }"),
+        ("IndentationError", "mixed tabs/spaces or missing indent"),
+        ("NameError", "typo or undefined variable"),
+        ("TypeError", '"5" + 1 → wrap input() in int()'),
+    ]
+    y = 200
+    for name, desc in rows:
+        d.rounded_rectangle([64, y, W - 64, y + 74], radius=12, fill=(16, 22, 40), outline=(36, 46, 74), width=1)
+        d.text((92, y + 22), name, font=F_CODEB, fill=PINK)
+        d.text((420, y + 24), desc, font=F_BODY, fill=WHITE)
+        y += 86
+    d.text((64, y + 10), "Line number = where Python noticed — check the line BEFORE it too.", font=F_SMALL, fill=GOOD)
+    footer(d, 8)
+    return img
+
+SLIDES = [slide1, slide2, slide3, slide4, slide5, slide6, slide7_exercise, slide8_debug, slide7]
 
 # ---------- audio durations ----------
 def dur(path):
@@ -290,7 +330,7 @@ def dur(path):
 
 print("Measuring audio…")
 durations = []
-for i in range(1, 8):
+for i in range(1, 10):
     p = os.path.join(AUDIO_DIR, f"seg{i}.mp3")
     dsec = dur(p)
     durations.append(dsec)
@@ -321,7 +361,7 @@ with open(list_path, "w") as f:
 # ---------- concat audio ----------
 audio_list = os.path.join(OUT_DIR, "audio.txt")
 with open(audio_list, "w") as f:
-    for i in range(1, 8):
+    for i in range(1, 10):
         f.write(f"file '{os.path.join(AUDIO_DIR, f'seg{i}.mp3')}'\n")
 
 narration = os.path.join(OUT_DIR, "narration.m4a")

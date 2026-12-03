@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Day 1 · C++ meets Python — Learn Coding Free</title>
-<meta name="description" content="Day 1 of your free coding journey: standard C++ and Python side by side, with a narrated video, interactive flashcards, quizzes and games.">
+<title>Day 1 · C++ meets Python — Learn Coding</title>
+<meta name="description" content="Day 1 of your coding journey: standard C++ and Python side by side, with a narrated video, interactive flashcards, quizzes and games.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,9 +37,17 @@
       <a href="#resources">Resources</a>
     </nav>
     <div class="nav-actions">
+      <div class="scheme-picker" id="schemePicker" title="Color scheme">
+        <button class="scheme-dot active" data-scheme="aurora" style="--c1:#7c6cff;--c2:#ff6ec7" aria-label="Aurora"></button>
+        <button class="scheme-dot" data-scheme="ocean" style="--c1:#4fc3f7;--c2:#29b6f6" aria-label="Ocean"></button>
+        <button class="scheme-dot" data-scheme="ember" style="--c1:#ff8a65;--c2:#ff5252" aria-label="Ember"></button>
+        <button class="scheme-dot" data-scheme="forest" style="--c1:#66bb6a;--c2:#26a69a" aria-label="Forest"></button>
+        <button class="scheme-dot" data-scheme="sunrise" style="--c1:#ffb300;--c2:#ff6ec7" aria-label="Sunrise"></button>
+      </div>
       <div class="xp-chip" id="xpChip" title="Your XP — earned by completing activities">
         <span class="xp-star">★</span><span id="xpValue">0</span><span class="xp-label">XP</span>
       </div>
+      <button class="btn btn-small btn-ghost auth-btn" id="authBtn" title="Sign in to sync progress across devices">👤 Sign in</button>
       <button class="icon-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle light / dark">
         <span id="themeIcon">☀️</span>
       </button>
@@ -55,7 +63,7 @@
 
 <!-- ============ HERO ============ -->
 <section class="hero" id="home">
-  <div class="hero-badge">🎓 FREE · DAY 1 OF YOUR CODING JOURNEY</div>
+  <div class="hero-badge">🎓 DAY 1 OF YOUR CODING JOURNEY</div>
   <h1 class="hero-title">
     Standard <span class="grad-cpp">C++</span>
     <span class="hero-vs">meets</span>
@@ -109,13 +117,15 @@
     <div class="video-side">
       <h3>What you'll learn</h3>
       <ul class="video-toc" id="videoToc">
-        <li data-t="0"><span class="toc-time">0:00</span> Why your C++ habits break Python</li>
-        <li data-t="31"><span class="toc-time">0:31</span> Your toolbox: VS Code, g++, Python</li>
-        <li data-t="70.6"><span class="toc-time">1:10</span> First standard C++ program</li>
-        <li data-t="107"><span class="toc-time">1:47</span> First Python program</li>
-        <li data-t="140.6"><span class="toc-time">2:20</span> The Great Syntax Divide</li>
-        <li data-t="183.1"><span class="toc-time">3:03</span> Three habits to kill</li>
-        <li data-t="218.9"><span class="toc-time">3:38</span> Your mission checklist</li>
+        <li data-t="0.0"><span class="toc-time">0:00</span> Why your C++ habits break Python</li>
+        <li data-t="27.8"><span class="toc-time">0:27</span> Your toolbox: VS Code, g++, Python</li>
+        <li data-t="72.5"><span class="toc-time">1:12</span> First C++ program, line by line</li>
+        <li data-t="115.1"><span class="toc-time">1:55</span> First Python program</li>
+        <li data-t="152.1"><span class="toc-time">2:32</span> The Great Syntax Divide</li>
+        <li data-t="196.2"><span class="toc-time">3:16</span> Three habits to kill</li>
+        <li data-t="235.9"><span class="toc-time">3:55</span> Exercise walkthrough: table of 7</li>
+        <li data-t="271.3"><span class="toc-time">4:31</span> Debug like a detective</li>
+        <li data-t="308.1"><span class="toc-time">5:08</span> Your mission checklist</li>
       </ul>
       <div class="video-note">
         💡 <strong>Tip:</strong> watch first, <em>then</em> do the exercises — hands-on beats re-watching.
@@ -316,24 +326,24 @@
 <section class="section" id="resources">
   <div class="section-head">
     <span class="section-emoji">📚</span>
-    <h2>Free resources — keep going</h2>
-    <p>All free, all beginner-friendly, all compatible with a school schedule.</p>
+    <h2>Resources — keep going</h2>
+    <p>All beginner-friendly, all compatible with a school schedule.</p>
   </div>
   <div class="res-grid">
     <a class="res-card" href="https://www.learncpp.com" target="_blank" rel="noopener">
-      <span class="res-icon">🇨</span><h4>learncpp.com</h4><p>The definitive free C++ tutorial. Start at chapter 1.</p><span class="res-tag">C++</span>
+      <span class="res-icon">🇨</span><h4>learncpp.com</h4><p>The definitive C++ tutorial. Start at chapter 1.</p><span class="res-tag">C++</span>
     </a>
     <a class="res-card" href="https://automatetheboringstuff.com" target="_blank" rel="noopener">
-      <span class="res-icon">🐍</span><h4>Automate the Boring Stuff</h4><p>Free Python book — projects from line one.</p><span class="res-tag">Python</span>
+      <span class="res-icon">🐍</span><h4>Automate the Boring Stuff</h4><p>Python book — projects from line one.</p><span class="res-tag">Python</span>
     </a>
     <a class="res-card" href="https://cs50.harvard.edu/python/" target="_blank" rel="noopener">
-      <span class="res-icon">🎓</span><h4>CS50's Python (Harvard)</h4><p>University-grade course, free to audit.</p><span class="res-tag">Python</span>
+      <span class="res-icon">🎓</span><h4>CS50's Python (Harvard)</h4><p>University-grade course, audit the full syllabus.</p><span class="res-tag">Python</span>
     </a>
     <a class="res-card" href="https://godbolt.org" target="_blank" rel="noopener">
       <span class="res-icon">⚙️</span><h4>Compiler Explorer</h4><p>Run C++ in your browser — zero install.</p><span class="res-tag">C++</span>
     </a>
     <a class="res-card" href="https://exercism.org/tracks/cpp" target="_blank" rel="noopener">
-      <span class="res-icon">🏋️</span><h4>Exercism — C++ track</h4><p>Free exercises with human mentor feedback.</p><span class="res-tag">Practice</span>
+      <span class="res-icon">🏋️</span><h4>Exercism — C++ track</h4><p>Exercises with human mentor feedback.</p><span class="res-tag">Practice</span>
     </a>
     <a class="res-card" href="https://picoctf.org" target="_blank" rel="noopener">
       <span class="res-icon">🚩</span><h4>picoCTF</h4><p>Hacking games made for students — start when Day 10 hits.</p><span class="res-tag">Security</span>
@@ -358,15 +368,44 @@
 
 <footer class="footer">
   <div class="footer-inner">
-    <span>⚡ Day 01 · C++ meets Python · built free, for learners everywhere</span>
+    <span>⚡ Day 01 · C++ meets Python · built for learners everywhere</span>
     <span class="footer-links"><a href="#home">Back to top ↑</a></span>
   </div>
 </footer>
 
 <div class="toast" id="toast" role="status"></div>
 
+<!-- ============ AUTH MODAL ============ -->
+<div class="modal-backdrop" id="authModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <button class="modal-close" id="authClose" aria-label="Close">×</button>
+    <div class="modal-icon" id="authIcon">👤</div>
+    <h3 id="authTitle">Sign in</h3>
+    <p class="modal-sub" id="authSub">Sync your XP, badges and progress across devices.</p>
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-mode="signin">Sign in</button>
+      <button class="auth-tab" data-mode="signup">Create account</button>
+    </div>
+    <form id="authForm" novalidate>
+      <label class="field">
+        <span>Email</span>
+        <input type="email" id="authEmail" placeholder="you@example.com" autocomplete="email" required>
+      </label>
+      <label class="field">
+        <span>Password</span>
+        <input type="password" id="authPassword" placeholder="At least 6 characters" autocomplete="current-password" minlength="6" required>
+      </label>
+      <div class="auth-error" id="authError" hidden></div>
+      <button type="submit" class="btn btn-primary btn-block" id="authSubmit">Sign in</button>
+    </form>
+    <p class="auth-note">🔒 Protected by Firebase Authentication. Your progress saves to your account.</p>
+  </div>
+</div>
+
 <script src="assets/js/marked.js"></script>
 <script src="assets/js/data.js"></script>
+<script src="assets/js/firebase-config.js"></script>
+<script src="assets/js/auth.js"></script>
 <script src="assets/js/app.js"></script>
 </body>
 </html>

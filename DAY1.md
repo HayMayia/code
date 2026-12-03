@@ -12,7 +12,7 @@
 
 You need three things: an editor, a C++ compiler, and Python.
 
-### 1. Editor: Visual Studio Code (free)
+### 1. Editor: Visual Studio Code
 - Download from [code.visualstudio.com](https://code.visualstudio.com)
 - Install these extensions (click the square icon on the left sidebar, search, Install):
   - **C/C++** (by Microsoft)
@@ -316,11 +316,11 @@ Python errors look scary but follow a pattern. The **last line** is the real mes
 
 ---
 
-## 📚 Free resources mentioned today
+## 📚 Resources mentioned today
 
 - [learncpp.com](https://www.learncpp.com) — the standard C++ tutorial (start at chapter 1)
-- [Automate the Boring Stuff with Python](https://automatetheboringstuff.com) — free Python book
-- [CS50P — Harvard's Python course](https://cs50.harvard.edu/python/) — free audit
+- [Automate the Boring Stuff with Python](https://automatetheboringstuff.com) — beginner-friendly Python book
+- [CS50P — Harvard's Python course](https://cs50.harvard.edu/python/) — audit the full course
 - [Python.org tutorial](https://docs.python.org/3/tutorial/)
 - [Compiler Explorer (godbolt.org)](https://godbolt.org) — run C++ in your browser, no install
 

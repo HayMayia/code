@@ -11,8 +11,21 @@ const D  = window.DAY1;
 /* ---------- persistence ---------- */
 const store = {
   get(k, d) { try { return JSON.parse(localStorage.getItem("d1_"+k)) ?? d; } catch { return d; } },
-  set(k, v) { try { localStorage.setItem("d1_"+k, JSON.stringify(v)); } catch {} }
+  set(k, v) {
+    try { localStorage.setItem("d1_"+k, JSON.stringify(v)); } catch {}
+    // mirror to cloud if signed in (auth.js debounces the actual write)
+    if (window.AUTH && window.AUTH.ready && window.AUTH.user) {
+      window.AUTH.push(snapshotProgress());
+    }
+  }
 };
+function snapshotProgress() {
+  const keys = ["xp","read","fcKnown","quizBest","bug80","matchDone","pred80","pomoSessions"];
+  const o = {};
+  keys.forEach(k => { o[k] = store.get(k, null); });
+  return o;
+}
+window.APP_TOAST = toast;
 
 /* ---------- toast ---------- */
 let toastT;
@@ -43,6 +56,20 @@ $("#themeToggle").addEventListener("click", () => {
   document.documentElement.dataset.theme = next;
   store.set("theme", next);
   $("#themeIcon").textContent = next === "dark" ? "☀️" : "🌙";
+});
+
+/* ---------- color scheme ---------- */
+const savedScheme = store.get("scheme", "aurora");
+document.documentElement.dataset.scheme = savedScheme;
+$$(".scheme-dot").forEach(d => d.classList.toggle("active", d.dataset.scheme === savedScheme));
+$$(".scheme-dot").forEach(dot => {
+  dot.addEventListener("click", () => {
+    const s = dot.dataset.scheme;
+    document.documentElement.dataset.scheme = s;
+    store.set("scheme", s);
+    $$(".scheme-dot").forEach(d => d.classList.toggle("active", d === dot));
+    toast(`Palette: ${s.charAt(0).toUpperCase() + s.slice(1)}`);
+  });
 });
 
 /* ---------- nav ---------- */
@@ -248,6 +275,36 @@ function renderQuizResult() {
   $("#quizRetry").addEventListener("click", () => { qIdx = 0; qScore = 0; renderQuiz(); });
 }
 renderQuiz();
+
+/* ---------- cloud sync (called by auth.js after sign-in) ---------- */
+window.APP_SYNC = {
+  applyRemote(remote) {
+    if (!remote || typeof remote !== "object") return;
+    // numeric/max fields
+    ["xp","quizBest","pomoSessions"].forEach(k => {
+      if (typeof remote[k] === "number" && remote[k] > store.get(k, 0)) store.set(k, remote[k]);
+    });
+    // booleans: OR
+    ["read","bug80","matchDone","pred80"].forEach(k => {
+      if (remote[k]) store.set(k, true);
+    });
+    // fcKnown: union
+    const localKnown = new Set(store.get("fcKnown", []));
+    (Array.isArray(remote.fcKnown) ? remote.fcKnown : []).forEach(i => localKnown.add(i));
+    store.set("fcKnown", [...localKnown]);
+    // refresh UI pieces
+    renderXP();
+    if (store.get("read", false)) {
+      const rb = $("#markReadBtn");
+      rb.textContent = "✅ Already marked read";
+      rb.disabled = true;
+    }
+    if ((store.get("quizBest", null) ?? 0) >= 80) unlockBadge();
+    // flashcards known count
+    $("#flashKnown").textContent = `✓ ${store.get("fcKnown", []).length} known`;
+    toast("☁️ Progress merged from your account");
+  }
+};
 
 /* ---------- badge ---------- */
 function unlockBadge() {

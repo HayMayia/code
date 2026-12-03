@@ -1,6 +1,6 @@
 # ⚡ Day 01 · C++ meets Python
 
-A free, self-contained **Day 1 coding lesson** website — built for learners who already
+A self-contained **Day 1 coding lesson** website — built for learners who already
 know Arduino C++ and find school Python awkward.
 
 ## 🌐 Live site
