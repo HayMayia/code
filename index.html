@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 1 · C++ meets Python — Learn Coding Free</title>
+<meta name="description" content="Day 1 of your free coding journey: standard C++ and Python side by side, with a narrated video, interactive flashcards, quizzes and games.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div class="bg-orbs" aria-hidden="true">
+  <div class="orb orb-a"></div>
+  <div class="orb orb-b"></div>
+  <div class="orb orb-c"></div>
+</div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#home" class="brand">
+      <span class="brand-icon">⚡</span>
+      <span class="brand-text">Day<span class="brand-num">01</span></span>
+      <span class="brand-sub">C++ ↔ Python</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#video">Video</a>
+      <a href="#lesson">Lesson</a>
+      <a href="#flashcards">Flashcards</a>
+      <a href="#quiz">Quiz</a>
+      <a href="#games">Games</a>
+      <a href="#cheatsheet">Cheat Sheet</a>
+      <a href="#resources">Resources</a>
+    </nav>
+    <div class="nav-actions">
+      <div class="xp-chip" id="xpChip" title="Your XP — earned by completing activities">
+        <span class="xp-star">★</span><span id="xpValue">0</span><span class="xp-label">XP</span>
+      </div>
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle light / dark">
+        <span id="themeIcon">☀️</span>
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="scroll-progress" id="scrollProgress"></div>
+</header>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="hero-badge">🎓 FREE · DAY 1 OF YOUR CODING JOURNEY</div>
+  <h1 class="hero-title">
+    Standard <span class="grad-cpp">C++</span>
+    <span class="hero-vs">meets</span>
+    <span class="grad-py">Python</span>
+  </h1>
+  <p class="hero-lead">
+    You already speak <strong>Arduino C++</strong>. School Python keeps tripping you up.
+    Today we fix that — first programs, the syntax divide, and the three habits your
+    fingers need to unlearn.
+  </p>
+  <div class="hero-cta">
+    <a href="#video" class="btn btn-primary">▶ Watch the video</a>
+    <a href="#lesson" class="btn btn-ghost">📖 Read the lesson</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">~75<span>min</span></div><div class="stat-label">Total time</div></div>
+    <div class="stat"><div class="stat-num">6</div><div class="stat-label">Exercises</div></div>
+    <div class="stat"><div class="stat-num">10</div><div class="stat-label">Quiz questions</div></div>
+    <div class="stat"><div class="stat-num">3</div><div class="stat-label">Mini-games</div></div>
+    <div class="stat"><div class="stat-num">14</div><div class="stat-label">Flashcards</div></div>
+  </div>
+  <div class="hero-roadmap">
+    <div class="road-step done"><span class="road-dot"></span>Setup</div>
+    <div class="road-line"></div>
+    <div class="road-step active"><span class="road-dot"></span>C++ Hello</div>
+    <div class="road-line"></div>
+    <div class="road-step"><span class="road-dot"></span>Python Hello</div>
+    <div class="road-line"></div>
+    <div class="road-step"><span class="road-dot"></span>Syntax Divide</div>
+    <div class="road-line"></div>
+    <div class="road-step"><span class="road-dot"></span>Practice</div>
+  </div>
+</section>
+
+<!-- ============ VIDEO ============ -->
+<section class="section" id="video">
+  <div class="section-head">
+    <span class="section-emoji">🎬</span>
+    <h2>Watch: Day 1 explained</h2>
+    <p>A narrated walkthrough of everything in today's lesson — press play, sit back, take notes after.</p>
+  </div>
+
+  <div class="video-shell">
+    <div class="video-frame" id="videoFrame">
+      <video id="lessonVideo" controls playsinline preload="metadata" poster="assets/video/poster.png">
+        <source src="assets/video/day1.mp4" type="video/mp4">
+        Your browser can't play embedded video —
+        <a href="assets/video/day1.mp4">download the MP4</a> instead.
+      </video>
+    </div>
+    <div class="video-side">
+      <h3>What you'll learn</h3>
+      <ul class="video-toc" id="videoToc">
+        <li data-t="0"><span class="toc-time">0:00</span> Why your C++ habits break Python</li>
+        <li data-t="31"><span class="toc-time">0:31</span> Your toolbox: VS Code, g++, Python</li>
+        <li data-t="70.6"><span class="toc-time">1:10</span> First standard C++ program</li>
+        <li data-t="107"><span class="toc-time">1:47</span> First Python program</li>
+        <li data-t="140.6"><span class="toc-time">2:20</span> The Great Syntax Divide</li>
+        <li data-t="183.1"><span class="toc-time">3:03</span> Three habits to kill</li>
+        <li data-t="218.9"><span class="toc-time">3:38</span> Your mission checklist</li>
+      </ul>
+      <div class="video-note">
+        💡 <strong>Tip:</strong> watch first, <em>then</em> do the exercises — hands-on beats re-watching.
+      </div>
+      <a class="btn btn-primary btn-block" href="#lesson">Jump to the lesson →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LESSON ============ -->
+<section class="section" id="lesson">
+  <div class="section-head">
+    <span class="section-emoji">📖</span>
+    <h2>The full Day 1 lesson</h2>
+    <p>Everything in detail — setup, both programs, the syntax table, exercises with answers.</p>
+  </div>
+
+  <div class="lesson-toolbar">
+    <div class="lesson-progress-wrap">
+      <div class="lesson-progress"><div class="lesson-progress-bar" id="lessonBar"></div></div>
+      <span class="lesson-progress-label" id="lessonLabel">0% read</span>
+    </div>
+    <div class="lesson-actions">
+      <a class="btn btn-small" href="DAY1.md" download>⬇ Download DAY1.md</a>
+      <button class="btn btn-small btn-primary" id="markReadBtn">✅ Mark as read (+25 XP)</button>
+    </div>
+  </div>
+
+  <article class="lesson-body markdown" id="lessonContent">
+    <p class="lesson-loading">Loading lesson… <a href="DAY1.md">open DAY1.md directly</a></p>
+  </article>
+</section>
+
+<!-- ============ FLASHCARDS ============ -->
+<section class="section" id="flashcards">
+  <div class="section-head">
+    <span class="section-emoji">🃏</span>
+    <h2>Flashcards — C++ ↔ Python</h2>
+    <p>Click the card to flip it. Use <kbd>←</kbd> <kbd>→</kbd> or the buttons. Get honest with yourself: say the answer <em>before</em> you flip.</p>
+  </div>
+
+  <div class="flash-wrap">
+    <div class="flashcard" id="flashcard" tabindex="0" role="button" aria-label="Flip flashcard">
+      <div class="flash-inner" id="flashInner">
+        <div class="flash-face flash-front">
+          <span class="flash-tag" id="flashTag">C++</span>
+          <div class="flash-text" id="flashFront">…</div>
+          <span class="flash-hint">click to flip ⟳</span>
+        </div>
+        <div class="flash-face flash-back">
+          <span class="flash-tag flash-tag-py" id="flashTagBack">Python</span>
+          <div class="flash-text flash-text-mono" id="flashBack">…</div>
+          <span class="flash-hint">click to flip ⟳</span>
+        </div>
+      </div>
+    </div>
+    <div class="flash-controls">
+      <button class="btn btn-ghost" id="flashPrev">← Prev</button>
+      <div class="flash-counter"><span id="flashIndex">1</span> / <span id="flashTotal">14</span>
+        <span class="flash-known" id="flashKnown">✓ 0 known</span>
+      </div>
+      <button class="btn btn-ghost" id="flashKnow">I knew it ✓</button>
+      <button class="btn btn-ghost" id="flashNext">Next →</button>
+    </div>
+    <div class="flash-dots" id="flashDots"></div>
+  </div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section class="section" id="quiz">
+  <div class="section-head">
+    <span class="section-emoji">🧠</span>
+    <h2>Day 1 Quiz</h2>
+    <p>10 questions · instant feedback · score 80%+ to earn the Day 1 badge.</p>
+  </div>
+
+  <div class="quiz-shell" id="quizShell">
+    <!-- filled by JS -->
+  </div>
+</section>
+
+<!-- ============ GAMES ============ -->
+<section class="section" id="games">
+  <div class="section-head">
+    <span class="section-emoji">🎮</span>
+    <h2>Practice games</h2>
+    <p>Three ways to drill today's material until the habits flip.</p>
+  </div>
+
+  <div class="game-tabs" role="tablist">
+    <button class="game-tab active" data-game="bug" role="tab">🔍 Bug Hunter</button>
+    <button class="game-tab" data-game="match" role="tab">🔗 Syntax Match</button>
+    <button class="game-tab" data-game="predict" role="tab">🔮 Predict the Output</button>
+  </div>
+
+  <!-- Bug Hunter -->
+  <div class="game-panel active" id="game-bug">
+    <div class="game-meta">
+      <span>Click the <strong>C++ habit</strong> that breaks this Python line.</span>
+      <span class="game-score">Score: <strong id="bugScore">0</strong>/<span id="bugMax">8</span></span>
+    </div>
+    <div class="bug-code" id="bugCode"></div>
+    <div class="bug-feedback" id="bugFeedback"></div>
+    <div class="game-footer">
+      <button class="btn btn-primary" id="bugNext" hidden>Next round →</button>
+      <button class="btn btn-ghost" id="bugRestart">↺ Restart</button>
+    </div>
+  </div>
+
+  <!-- Syntax Match -->
+  <div class="game-panel" id="game-match">
+    <div class="game-meta">
+      <span>Click a <strong>C++</strong> tile, then its <strong>Python</strong> twin.</span>
+      <span class="game-score">Pairs: <strong id="matchScore">0</strong>/<span id="matchMax">8</span></span>
+    </div>
+    <div class="match-board">
+      <div class="match-col match-col-cpp"><h4>C++ / Arduino</h4><div id="matchLeft"></div></div>
+      <div class="match-col match-col-py"><h4>Python</h4><div id="matchRight"></div></div>
+    </div>
+    <div class="game-footer">
+      <button class="btn btn-ghost" id="matchRestart">↺ Shuffle & restart</button>
+    </div>
+  </div>
+
+  <!-- Predict the Output -->
+  <div class="game-panel" id="game-predict">
+    <div class="game-meta">
+      <span>Run the code <strong>in your head</strong> first — then pick the output.</span>
+      <span class="game-score">Score: <strong id="predictScore">0</strong>/<span id="predictMax">5</span></span>
+    </div>
+    <div class="predict-body" id="predictBody"></div>
+    <div class="game-footer">
+      <button class="btn btn-primary" id="predictNext" hidden>Next →</button>
+      <button class="btn btn-ghost" id="predictRestart">↺ Restart</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHEAT SHEET ============ -->
+<section class="section" id="cheatsheet">
+  <div class="section-head">
+    <span class="section-emoji">🗂️</span>
+    <h2>The Great Syntax Divide</h2>
+    <p>Pin this next to your desk. It's the answer to almost every "why won't my Python work?!"</p>
+  </div>
+  <div class="cheat-table-wrap">
+    <table class="cheat-table" id="cheatTable">
+      <thead>
+        <tr><th>Concept</th><th class="th-cpp">C++ / Arduino</th><th class="th-py">Python</th><th>Trap</th></tr>
+      </thead>
+      <tbody id="cheatBody"><!-- filled by JS --></tbody>
+    </table>
+  </div>
+  <div class="habit-cards">
+    <div class="habit-card">
+      <div class="habit-num">1</div>
+      <h4>Kill the trailing <code>;</code></h4>
+      <p>In Python a semicolon starts an empty comment — your bug hides because the line still "works". Never type <code>;</code> in Python.</p>
+    </div>
+    <div class="habit-card">
+      <div class="habit-num">2</div>
+      <h4>Kill the <code>{ }</code> braces</h4>
+      <p>Python blocks live on <strong>indentation</strong> — 4 spaces, consistently. The block ends when the indent goes back.</p>
+    </div>
+    <div class="habit-card">
+      <div class="habit-num">3</div>
+      <h4>Kill the type declarations</h4>
+      <p>Never write <code>int</code>, <code>float</code>, <code>string</code> before a Python variable. Just <code>x = 5</code> — Python knows.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOCUS TIMER ============ -->
+<section class="section" id="focus">
+  <div class="section-head">
+    <span class="section-emoji">⏱️</span>
+    <h2>Focus timer</h2>
+    <p>School day? Use the Pomodoro technique: 25 minutes on, 5 minutes off. Two rounds = one lesson done.</p>
+  </div>
+  <div class="pomo">
+    <div class="pomo-ring" id="pomoRing">
+      <svg viewBox="0 0 200 200">
+        <circle class="pomo-track" cx="100" cy="100" r="88"/>
+        <circle class="pomo-fill" id="pomoFill" cx="100" cy="100" r="88"/>
+      </svg>
+      <div class="pomo-time" id="pomoTime">25:00</div>
+      <div class="pomo-mode" id="pomoMode">FOCUS</div>
+    </div>
+    <div class="pomo-controls">
+      <button class="btn btn-primary" id="pomoStart">▶ Start</button>
+      <button class="btn btn-ghost" id="pomoReset">↺ Reset</button>
+      <div class="pomo-sessions">Sessions today: <strong id="pomoCount">0</strong></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESOURCES ============ -->
+<section class="section" id="resources">
+  <div class="section-head">
+    <span class="section-emoji">📚</span>
+    <h2>Free resources — keep going</h2>
+    <p>All free, all beginner-friendly, all compatible with a school schedule.</p>
+  </div>
+  <div class="res-grid">
+    <a class="res-card" href="https://www.learncpp.com" target="_blank" rel="noopener">
+      <span class="res-icon">🇨</span><h4>learncpp.com</h4><p>The definitive free C++ tutorial. Start at chapter 1.</p><span class="res-tag">C++</span>
+    </a>
+    <a class="res-card" href="https://automatetheboringstuff.com" target="_blank" rel="noopener">
+      <span class="res-icon">🐍</span><h4>Automate the Boring Stuff</h4><p>Free Python book — projects from line one.</p><span class="res-tag">Python</span>
+    </a>
+    <a class="res-card" href="https://cs50.harvard.edu/python/" target="_blank" rel="noopener">
+      <span class="res-icon">🎓</span><h4>CS50's Python (Harvard)</h4><p>University-grade course, free to audit.</p><span class="res-tag">Python</span>
+    </a>
+    <a class="res-card" href="https://godbolt.org" target="_blank" rel="noopener">
+      <span class="res-icon">⚙️</span><h4>Compiler Explorer</h4><p>Run C++ in your browser — zero install.</p><span class="res-tag">C++</span>
+    </a>
+    <a class="res-card" href="https://exercism.org/tracks/cpp" target="_blank" rel="noopener">
+      <span class="res-icon">🏋️</span><h4>Exercism — C++ track</h4><p>Free exercises with human mentor feedback.</p><span class="res-tag">Practice</span>
+    </a>
+    <a class="res-card" href="https://picoctf.org" target="_blank" rel="noopener">
+      <span class="res-icon">🚩</span><h4>picoCTF</h4><p>Hacking games made for students — start when Day 10 hits.</p><span class="res-tag">Security</span>
+    </a>
+  </div>
+</section>
+
+<!-- ============ TOMORROW ============ -->
+<section class="section section-tomorrow" id="tomorrow">
+  <div class="tomorrow-card">
+    <span class="tomorrow-emoji">🌅</span>
+    <h2>Day 2 preview</h2>
+    <p><strong>Conditions & loops, done properly in both languages.</strong> <code>if/else</code>, <code>while</code>, <code>for</code>, how Python's <code>range()</code> maps to C++ counters, and functions: <code>def</code> vs <code>int main()</code> helpers.</p>
+    <div class="tomorrow-check">
+      <span>Today's checklist done?</span>
+      <div id="badgeBox" class="badge-box locked">🔒 Day 1 Badge — score 80% on the quiz to unlock</div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span>⚡ Day 01 · C++ meets Python · built free, for learners everywhere</span>
+    <span class="footer-links"><a href="#home">Back to top ↑</a></span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="assets/js/marked.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
